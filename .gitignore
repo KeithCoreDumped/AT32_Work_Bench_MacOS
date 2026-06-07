@@ -1,0 +1,4 @@
+bsp/
+.DS_Store
+config/
+vendor/

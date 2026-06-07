@@ -1,0 +1,19 @@
+services:
+  at32-workbench:
+    build: .
+    # 强制 OrbStack 使用 Rosetta 运行 x86 容器
+    platform: linux/amd64
+
+    environment:
+      # OrbStack 特有黑科技：这个域名会自动指向宿主机的 XQuartz
+      - DISPLAY=host.orb.internal:0
+      # 防止某些应用（如 Qt/GTK）渲染报错
+      # - QT_X11_NO_MITSHM=1
+      # - _X11_NO_MITSHM=1
+
+    volumes:
+      # 映射资源目录
+      - ./bsp:/root/WorkBench/Repository/Package
+      - ../:/projects
+      # (可选) 如果你需要把容器内的配置持久化保存，可以解开下面这行
+      # - ./config:/root/.config
